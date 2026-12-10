@@ -516,6 +516,22 @@ body.map-expanded-lock{overflow:hidden}
 .space-index .space-note{margin:16px 0 0;font-size:.83rem;color:#665746;line-height:1.7}
 @media(max-width:600px){.space-cards{grid-template-columns:1fr}.space-filter{padding:7px 10px}.space-index{padding:14px}}
 
+
+/* Inline historical glossary */
+.history-term{display:inline;padding:0;margin:0;border:0;border-bottom:1px dashed #8a4841;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:help;vertical-align:baseline;text-align:inherit;border-radius:0;white-space:normal}
+.history-term:hover,.history-term[aria-expanded="true"]{color:var(--red);border-bottom-color:var(--gold)}
+.history-term:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.history-popover{position:fixed;z-index:10000;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:15px 17px;background:#f1ece3;color:var(--navy);border:1px solid var(--gold);border-radius:4px;box-shadow:0 7px 24px #23364a24;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
+.history-popover[hidden]{display:none!important}
+.history-popover-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:7px}
+.history-popover-title{font-weight:700;font-size:15px;color:var(--navy)}
+.history-popover-close{border:0;background:transparent;color:var(--navy);font:inherit;cursor:pointer;padding:0 5px;line-height:1.4}
+.history-popover p{margin:0 0 8px;color:#534a40}
+.history-popover a,.history-source{color:#795139;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.history-glossary-hint{color:#68655f;font-size:14px;line-height:1.8;margin:0 0 12px}
+#historyGlossary .concept-card{display:flex;flex-direction:column;gap:5px}
+#historyGlossary .history-source{align-self:flex-start;margin-top:auto;padding-top:5px}
+
 </style></head><body>
 <header><a class="logo" href="#home" onclick="event.preventDefault();show('home')">記憶的重量</a><nav>
 <a data-page="home" href="#home" onclick="event.preventDefault();show('home')">首頁</a><a data-page="about" href="#about" onclick="event.preventDefault();show('about')">本專題介紹</a><a data-page="people" href="#people" onclick="event.preventDefault();show('people')">政治受難者</a><a data-page="map" href="#map" onclick="event.preventDefault();show('map')">臺灣不義遺址地圖</a>
@@ -642,11 +658,8 @@ body.map-expanded-lock{overflow:hidden}
    <article class="timeline-item"><div class="year">2017 年至今</div><h4>轉型正義法制化</h4><p>《促進轉型正義條例》通過，推動政治檔案開放、不義遺址保存與平反名譽，讓歷史重新被看見。</p></article>
   </div>
   <h3 class="concept-heading">核心關鍵字</h3>
-  <div class="concept-grid">
-   <article class="concept-card"><h4>《懲治叛亂條例》</h4><p>《懲治叛亂條例》身為特別刑法，優先於一般《刑法》適用；其「二條一」更將內亂外患罪一律加重為唯一死刑，讓許多政治案件面臨極刑。</p></article>
-   <article class="concept-card"><h4>什麼是「不義遺址」</h4><p>指威權統治時期，國家侵害人權事件發生的場所（如偵訊室、看守所、刑場），它們不只是歷史地點，更是記憶的見證。</p></article>
-   <article class="concept-card"><h4>什麼是「轉型正義」</h4><p>在民主化之後，透過還原歷史真相、平反受難者名譽與制度反省，確保過去的錯誤不再重演。</p></article>
-  </div>
+  <p class="history-glossary-hint">閱讀人物故事時，點選帶有虛線底線的名詞，即可查看簡短的歷史註解。以下為完整核心名詞索引。</p>
+   <div class="concept-grid" id="historyGlossary"></div>
  </div>
 </details>
 <div class="grid" id="peopleGrid"></div></main></section>
@@ -846,7 +859,79 @@ function mountSpaceIndex(hash){
  render();
 }
 
+
+const historyGlossary=[{"id":"terror","title":"白色恐怖","aliases":["白色恐怖"],"desc":"約自1949年至1990年代初，當局以反共及國安為名監控思想、逮捕與審判人民，使許多人失去自由甚至生命。","source":"https://art.archives.gov.tw/tw/art/1488.html"},{"id":"rebellion","title":"《懲治叛亂條例》","aliases":["《懲治叛亂條例》","懲治叛亂條例"],"desc":"1949年施行的特別刑法，加重叛亂等罪的刑罰，成為許多政治案件的判決依據，1991年廢止。","source":"https://art.archives.gov.tw/tw/art/1487.html"},{"id":"article21","title":"《懲治叛亂條例》二條一","aliases":["《懲治叛亂條例》第二條第一項","《懲治叛亂條例》第二條第1項","懲治叛亂條例第二條第一項","《懲治叛亂條例》二條一","第二條第一項","第二條第1項","二條一"],"desc":"將刑法內亂外患等特定罪名的法定刑提高為死刑，俗稱唯一死刑條款，使政治案件被告面臨極刑。","source":"https://art.archives.gov.tw/tw/art/1487.html"},{"id":"reeducation","title":"感化教育","aliases":["感化教育","交付感化","感化處分","感化"],"desc":"當局以教育及思想改造為名，將被認定有政治嫌疑者送往特定場所，限制自由；部分處分不經普通法院判刑。","source":"https://tcmb.culture.tw/zh-tw/detail?id=291966&indexCode=Culture_Object"},{"id":"discipline","title":"管訓","aliases":["管訓"],"desc":"戒嚴時期以管理及訓導為名的強制處遇，部分政治受難者遭送往綠島等地集中管理，失去人身自由。","source":"https://memory.nhrm.gov.tw/TopicExploration/Person/Detail/11"},{"id":"rights","title":"褫奪公權","aliases":["褫奪公權"],"desc":"當時刑法所定從刑，限制公務員、公職候選人及投票等資格，使受難者出獄後仍可能無法任公職或參與選舉。","source":"https://mojlaw.moj.gov.tw/LawContentExtentHistory.aspx?LSID=fl001424&LawNo=36"},{"id":"review","title":"軍法覆判","aliases":["軍法覆判","覆判"],"desc":"軍事審判中由上級軍法機關審查判決的程序。當時另有軍事長官核覆制度，權力介入可能使被告刑期加重。","source":"https://tcmb.culture.tw/zh-tw/detail?id=112570&indexCode=Culture_Place"},{"id":"approval","title":"軍法核覆","aliases":["軍法核覆","核覆"],"desc":"軍事判決呈報軍事長官核定或覆議的制度。威權時期部分政治案件因上級指示改判，使被告承受更重刑罰。","source":"https://ah.lib.nccu.edu.tw/item?item_id=178343"},{"id":"injustice","title":"不義遺址","aliases":["不義遺址"],"desc":"威權統治時期國家侵害人權事件發生的場所，如拘禁、審訊或刑罰執行地，保存它們有助於理解受難者經歷。","source":"https://hsi.nhrm.gov.tw/nhrm/zh-tw/11"},{"id":"justice","title":"轉型正義","aliases":["轉型正義"],"desc":"民主化後透過公開檔案、撤銷不法判決、平反受難者與保存歷史場所等措施，追究過去的不法並防止重演。","source":"https://www.moj.gov.tw/2204/2795/2796/242425/"}];
+const historyAliases=historyGlossary.flatMap(term=>term.aliases.map(alias=>({alias,term}))).sort((a,b)=>b.alias.length-a.alias.length);
+let historyPopup=null,historyAnchor=null,historyPinned=false,historyCloseTimer=null;
+function buildHistoryDictionary(){
+ const grid=document.getElementById("historyGlossary");if(!grid)return;grid.replaceChildren();
+ historyGlossary.forEach(term=>{
+  const card=footprintEl("article","concept-card"),link=footprintEl("a","history-source","參考資料 ↗");link.href=term.source;link.target="_blank";link.rel="noopener noreferrer";
+  card.append(footprintEl("h4","",term.title),footprintEl("p","",term.desc),link);grid.append(card);
+ });
+}
+function hideHistoryPopup(){
+ clearTimeout(historyCloseTimer);historyCloseTimer=null;
+ if(historyAnchor)historyAnchor.setAttribute("aria-expanded","false");
+ if(historyPopup)historyPopup.hidden=true;historyAnchor=null;historyPinned=false;
+}
+function historyPosition(){
+ if(!historyAnchor||!historyPopup||historyPopup.hidden)return;
+ const r=historyAnchor.getBoundingClientRect(),box=historyPopup.getBoundingClientRect();
+ if(r.bottom<0||r.top>innerHeight){hideHistoryPopup();return;}
+ const left=Math.max(12,Math.min(r.left+(r.width-box.width)/2,innerWidth-box.width-12));
+ const top=r.top-box.height-8>=8?r.top-box.height-8:Math.max(8,Math.min(r.bottom+8,innerHeight-box.height-8));
+ historyPopup.style.left=left+"px";historyPopup.style.top=top+"px";
+}
+function scheduleHistoryHide(){clearTimeout(historyCloseTimer);if(!historyPinned)historyCloseTimer=setTimeout(hideHistoryPopup,220);}
+function showHistoryPopup(anchor,term,pinned){
+ clearTimeout(historyCloseTimer);
+ if(historyAnchor&&historyAnchor!==anchor)historyAnchor.setAttribute("aria-expanded","false");
+ if(!historyPopup){
+  historyPopup=footprintEl("div","history-popover");historyPopup.id="historyTermPopover";historyPopup.hidden=true;historyPopup.setAttribute("role","dialog");historyPopup.setAttribute("aria-labelledby","historyPopupTitle");document.body.append(historyPopup);
+  historyPopup.addEventListener("pointerenter",()=>clearTimeout(historyCloseTimer));historyPopup.addEventListener("pointerleave",scheduleHistoryHide);
+ }
+ historyAnchor=anchor;historyPinned=pinned;anchor.setAttribute("aria-expanded","true");
+ const head=footprintEl("div","history-popover-head"),title=footprintEl("div","history-popover-title",term.title);title.id="historyPopupTitle";
+ const close=footprintEl("button","history-popover-close","×");close.type="button";close.setAttribute("aria-label","關閉名詞解釋");close.addEventListener("click",()=>{const previous=historyAnchor;hideHistoryPopup();previous?.focus({preventScroll:true});});head.append(title,close);
+ const source=footprintEl("a","","參考資料 ↗");source.href=term.source;source.target="_blank";source.rel="noopener noreferrer";
+ historyPopup.replaceChildren(head,footprintEl("p","",term.desc),source);historyPopup.hidden=false;historyPosition();
+}
+function markHistoryTerms(){
+ hideHistoryPopup();const seen=new Set();
+ const roots=["person-basic","person-background","person-persecution","person-story"].map(id=>document.getElementById(id)).filter(Boolean);
+ roots.forEach(root=>{
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){
+   if(!node.nodeValue.trim()||node.parentElement?.closest("a,button,h1,h2,h3,h4,h5,h6,th,script,style,textarea,select,svg,figcaption,.eyebrow2,.footprint-index,.history-term,[hidden]"))return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT;
+  }});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+   const raw=node.nodeValue;let cursor=0,plain=0,changed=false;const frag=document.createDocumentFragment();
+   while(cursor<raw.length){
+    const match=historyAliases.find(x=>raw.startsWith(x.alias,cursor));if(!match){cursor++;continue;}
+    const after=raw.slice(cursor+match.alias.length);
+    if((match.term.id==="reeducation"&&/^(院|所|監獄)/.test(after))||(match.term.id==="review"&&/^局/.test(after))){cursor+=match.alias.length;continue;}
+    if(match.term.id==="article21"&&!match.alias.includes("懲治叛亂條例")&&match.alias!=="二條一"&&!raw.slice(Math.max(0,cursor-35),cursor).includes("懲治叛亂條例")){cursor+=match.alias.length;continue;}
+    if(seen.has(match.term.id)){cursor+=match.alias.length;continue;}
+    seen.add(match.term.id);changed=true;frag.append(document.createTextNode(raw.slice(plain,cursor)));
+    const b=footprintEl("button","history-term",match.alias);b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-label",match.alias+"，查看歷史名詞解釋");
+    b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!historyPinned)showHistoryPopup(b,match.term,false);});
+    b.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")scheduleHistoryHide();});
+    b.addEventListener("click",()=>{if(historyAnchor===b&&historyPinned)hideHistoryPopup();else showHistoryPopup(b,match.term,true);});
+    frag.append(b);cursor+=match.alias.length;plain=cursor;
+   }
+   if(changed){frag.append(document.createTextNode(raw.slice(plain)));node.replaceWith(frag);}
+  });
+ });
+}
+document.addEventListener("pointerdown",e=>{if(historyAnchor&&!historyAnchor.contains(e.target)&&!historyPopup?.contains(e.target))hideHistoryPopup();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&historyAnchor){const previous=historyAnchor;hideHistoryPopup();previous.focus({preventScroll:true});}});
+window.addEventListener("scroll",()=>{if(historyAnchor)hideHistoryPopup();},{passive:true});
+window.addEventListener("resize",historyPosition);
+
 function renderRouteFromHash(){
+ hideHistoryPopup();
  if(mengExhibitCleanup){mengExhibitCleanup();mengExhibitCleanup=null;}
  const hash=window.location.hash.replace(/^#/,"");
  renderFootprintBanner(hash);
@@ -1107,6 +1192,7 @@ function renderPerson(i){
  else if(p.name==="蔡焜霖") renderTsaiArchive();
  else if(p.name==="施水環") renderShiArchive();
  else if(p.name==="陳孟和") renderMengArchive();
+ markHistoryTerms();
  mountFootprints(i);
  initMemoryExhibits();
  initMengExhibit();
@@ -1129,7 +1215,8 @@ document.querySelectorAll("#home [data-memory-person]").forEach(img=>{
  const person=people.find(p=>p.name===img.dataset.memoryPerson);
  if(person && person.image) img.src=person.image;
 });
-renderRouteFromHash();
+buildHistoryDictionary();
+ renderRouteFromHash();
 
 /* Native fullscreen when available; viewport overlay otherwise. */
 let expandedMap=null;
