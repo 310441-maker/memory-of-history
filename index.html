@@ -532,6 +532,18 @@ body.map-expanded-lock{overflow:hidden}
 #historyGlossary .concept-card{display:flex;flex-direction:column;gap:5px}
 #historyGlossary .history-source{align-self:flex-start;margin-top:auto;padding-top:5px}
 
+
+/* Independent glossary fold; the outer historical background guide is unchanged. */
+.glossary-fold{margin:9px 0 0}
+.glossary-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:8px 0}
+.glossary-fold>summary::-webkit-details-marker{display:none}
+.glossary-fold>summary::marker{content:""}
+.glossary-fold>summary .concept-heading{margin:0}
+.glossary-fold-action{color:var(--red);font-size:14px;white-space:nowrap}
+.glossary-fold-action::after{content:"展開名詞　＋"}
+.glossary-fold[open] .glossary-fold-action::after{content:"收合名詞　−"}
+.glossary-fold[open]>summary{margin-bottom:8px}
+.glossary-fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style></head><body>
 <header><a class="logo" href="#home" onclick="event.preventDefault();show('home')">記憶的重量</a><nav>
 <a data-page="home" href="#home" onclick="event.preventDefault();show('home')">首頁</a><a data-page="about" href="#about" onclick="event.preventDefault();show('about')">本專題介紹</a><a data-page="people" href="#people" onclick="event.preventDefault();show('people')">政治受難者</a><a data-page="map" href="#map" onclick="event.preventDefault();show('map')">臺灣不義遺址地圖</a>
@@ -657,9 +669,10 @@ body.map-expanded-lock{overflow:hidden}
    <article class="timeline-item"><div class="year">1987 年</div><h4>解除戒嚴</h4><p>隨著社會運動與民主化浪潮，戒嚴正式解除，長期被壓抑的歷史記憶開始獲得公開討論的空間。</p></article>
    <article class="timeline-item"><div class="year">2017 年至今</div><h4>轉型正義法制化</h4><p>《促進轉型正義條例》通過，推動政治檔案開放、不義遺址保存與平反名譽，讓歷史重新被看見。</p></article>
   </div>
-  <h3 class="concept-heading">核心關鍵字</h3>
+  <details class="glossary-fold"><summary><span class="concept-heading" role="heading" aria-level="3">核心關鍵字</span><span class="glossary-fold-action" aria-hidden="true"></span></summary>
   <p class="history-glossary-hint">閱讀人物故事時，點選帶有虛線底線的名詞，即可查看簡短的歷史註解。以下為完整核心名詞索引。</p>
    <div class="concept-grid" id="historyGlossary"></div>
+  </details>
  </div>
 </details>
 <div class="grid" id="peopleGrid"></div></main></section>
