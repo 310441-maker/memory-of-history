@@ -483,6 +483,39 @@ body.map-expanded-lock{overflow:hidden}
 .footprint-status{font-size:.88rem;margin-top:10px}
 @media(max-width:600px){.footprint-grid{grid-template-columns:1fr}.footprint-actions{align-items:stretch}.footprint-actions button,.footprint-actions a{width:100%;text-align:center;box-sizing:border-box}}
 
+
+/* Shared historical-space index, using the same data as person footprints. */
+.space-index{padding:clamp(16px,3vw,28px);margin:0 0 28px;border:1px solid var(--gold);border-radius:4px;background:#f1ece3;color:var(--navy)}
+.space-index h3{margin:4px 0 10px;color:var(--navy)}
+.space-index .space-intro{color:#665746;line-height:1.75;margin:0 0 16px}
+.space-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
+.space-filter,.space-more,.space-copy,.space-map-jump{font:inherit;font-size:.9rem;color:var(--navy);background:#faf7f0;border:1px solid var(--gold);border-radius:3px;padding:8px 12px;cursor:pointer}
+.space-filter[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.space-filter:hover:not([aria-pressed="true"]),.space-more:hover,.space-copy:hover,.space-map-jump:hover{background:#fff}
+.space-index button:focus-visible,.space-index a:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.space-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--gold);padding:14px 0 10px;flex-wrap:wrap}
+.space-count,.space-muted{font-size:.84rem;color:#665746}
+.space-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.space-site{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--gold);border-radius:3px;background:#faf7f0;min-width:0}
+.space-site.is-target{border:2px solid #9b753d;background:#fffaf0;padding:15px}
+.space-site-title{font-weight:700;font-size:1.02rem;line-height:1.5;overflow-wrap:anywhere}
+.space-site-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;color:#665746;font-size:.82rem}
+.space-site-current{color:#735324;font-weight:700}
+.space-person-list{display:flex;flex-wrap:wrap;gap:6px}
+.space-person-link{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;background:#eee7da;border:1px solid transparent;border-radius:3px;color:var(--navy);text-decoration:none!important;font-size:.87rem}
+.space-person-link:hover{border-color:var(--gold);background:white}
+.space-person-link.is-selected{border-color:var(--gold);background:#e3d5bc}
+.space-person-stage{font-size:.86rem;color:#665746;line-height:1.5}
+.space-crossing{font-size:.85rem;line-height:1.7;border-left:2px solid var(--gold);padding-left:10px;color:#665746}
+.space-site-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.space-copy,.space-map-jump{font-size:.82rem;padding:6px 9px}
+.space-copy-status{font-size:.82rem;color:#665746;overflow-wrap:anywhere}
+.space-copy-status textarea{width:100%;box-sizing:border-box}
+.space-more{width:100%;margin-top:12px}
+.space-more[hidden]{display:none!important}
+.space-index .space-note{margin:16px 0 0;font-size:.83rem;color:#665746;line-height:1.7}
+@media(max-width:600px){.space-cards{grid-template-columns:1fr}.space-filter{padding:7px 10px}.space-index{padding:14px}}
+
 </style></head><body>
 <header><a class="logo" href="#home" onclick="event.preventDefault();show('home')">記憶的重量</a><nav>
 <a data-page="home" href="#home" onclick="event.preventDefault();show('home')">首頁</a><a data-page="about" href="#about" onclick="event.preventDefault();show('about')">本專題介紹</a><a data-page="people" href="#people" onclick="event.preventDefault();show('people')">政治受難者</a><a data-page="map" href="#map" onclick="event.preventDefault();show('map')">臺灣不義遺址地圖</a>
@@ -627,7 +660,7 @@ body.map-expanded-lock{overflow:hidden}
 <section class="detail-section" id="person-sources"><div class="eyebrow2">05 / HISTORICAL MATERIALS</div><h3>歷史照片及相關史料</h3><div class="person-photo-wrap" id="detailPortrait">人物照片／歷史影像</div></section>
 <section class="detail-section" id="person-student"><div class="eyebrow2">06 / STUDENT WORKS</div><h3>學生研究與創作成果</h3><p class="lead">依學生班級座號排列，集中呈現學生報告、人物故事音檔與已收錄的 AI 圖像創作。</p><div id="studentList"></div></section>
 </div></div></main></section>
-<section id="map" class="page"><main><div class="crumb"><button onclick="show('home')">首頁</button> / 臺灣不義遺址地圖</div><div class="head"><div class="eyebrow2">PLACES OF INJUSTICE</div><h2>臺灣不義遺址地圖</h2></div><aside id="footprintBanner" class="footprint-banner" aria-labelledby="footprintBannerTitle" hidden></aside><section class="student-map-section" aria-labelledby="student-map-title">
+<section id="map" class="page"><main><div class="crumb"><button onclick="show('home')">首頁</button> / 臺灣不義遺址地圖</div><div class="head"><div class="eyebrow2">PLACES OF INJUSTICE</div><h2>臺灣不義遺址地圖</h2></div><aside id="footprintBanner" class="footprint-banner" aria-labelledby="footprintBannerTitle" hidden></aside><section id="spaceIndex" class="space-index" aria-labelledby="spaceIndexTitle"></section><section class="student-map-section" aria-labelledby="student-map-title">
 <h3 id="student-map-title">同學所製作不義遺址地圖</h3>
 <div id="studentMapContent">
 <p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://padlet.com/t0785/115-1-s023nlhlgmkyvyzu3qlc">若地圖無法顯示，點此開啟同學製作的地圖 ↗</a></p>
@@ -740,11 +773,85 @@ function renderFootprintBanner(hash){
  banner.append(hint,actions,status);banner.hidden=false;
 }
 
+
+function mountSpaceIndex(hash){
+ const root=document.getElementById("spaceIndex");if(!root)return;
+ root.replaceChildren();
+ const q=new URLSearchParams(hash.startsWith("map?")?hash.slice(4):"");
+ const raw=q.get("person"), requested=q.get("site");
+ const candidate=raw!==null&&/^\d+$/.test(raw)?Number(raw):-1;
+ const valid=!!(people[candidate]&&footprintPeople[candidate]?.some(([id])=>id===requested)&&footprintPlaces[requested]);
+ let selected=valid?candidate:-1;
+ let target=valid?requested:null;
+ let expanded=false;
+ // Invert the existing person-to-place table; never maintain a second historical dataset.
+ const reverse=new Map();
+ footprintPeople.forEach((entries,i)=>entries.forEach(([id,stage])=>{
+  if(!footprintPlaces[id]||!people[i])return;
+  if(!reverse.has(id))reverse.set(id,new Map());
+  if(!reverse.get(id).has(i))reverse.get(id).set(i,stage);
+ }));
+ const allSites=Array.from(reverse.keys()).sort((a,b)=>reverse.get(b).size-reverse.get(a).size||footprintPlaces[a][0].localeCompare(footprintPlaces[b][0],"zh-Hant"));
+ const title=footprintEl("h3","","人物與歷史空間");title.id="spaceIndexTitle";
+ root.append(footprintEl("div","eyebrow2","PEOPLE & PLACES"),title,footprintEl("p","space-intro","不同的生命，曾在相同的歷史場所留下足跡。選擇一位受難者，探索他們曾經走過的地方。"));
+ const filterLabel=footprintEl("div","","按受難者篩選");filterLabel.id="spaceFilterLabel";
+ const filters=footprintEl("div","space-filters");filters.setAttribute("role","group");filters.setAttribute("aria-labelledby","spaceFilterLabel");
+ const buttons=[];
+ ["全部",...people.map(p=>p.name)].forEach((name,j)=>{
+  const b=footprintEl("button","space-filter",name);b.type="button";
+  b.addEventListener("click",()=>{selected=j-1;expanded=false;if(target&&selected!==-1&&!reverse.get(target)?.has(selected))target=null;render();});
+  buttons.push(b);filters.append(b);
+ });
+ const head=footprintEl("div","space-result-head");
+ const resultTitle=footprintEl("strong"), count=footprintEl("span","space-count");count.setAttribute("aria-live","polite");head.append(resultTitle,count);
+ const cards=footprintEl("div","space-cards");cards.id="spaceIndexCards";
+ const more=footprintEl("button","space-more");more.type="button";more.setAttribute("aria-controls",cards.id);
+ more.addEventListener("click",()=>{expanded=!expanded;render();if(more.hidden)cards.scrollIntoView({block:"nearest"});});
+ root.append(filterLabel,filters,head,cards,more,footprintEl("p","space-note","本索引依本站人物史料整理，相關人數僅計本站收錄人物。曾於同一場所受難不代表同時關押或彼此相識。部分場所、年代與牟紹恆完整服刑經歷仍待查證；外部地圖可能未收錄全部場所。"));
+ function render(){
+  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j-1===selected)));
+  const ids=selected===-1?allSites.slice():Array.from(new Set((footprintPeople[selected]||[]).map(e=>e[0]).filter(id=>reverse.has(id))));
+  if(target&&ids.includes(target)){ids.splice(ids.indexOf(target),1);ids.unshift(target);}
+  resultTitle.textContent=selected===-1?"所有場所":people[selected].name+"的受難足跡";
+  count.textContent="共 "+ids.length+" 處";
+  cards.replaceChildren();
+  (expanded?ids:ids.slice(0,3)).forEach(id=>{
+   const place=footprintPlaces[id], related=reverse.get(id);
+   const card=footprintEl("article","space-site"+(id===target?" is-target":""));
+   const meta=footprintEl("div","space-site-meta");meta.append(footprintEl("span","",related.size+" 位相關受難者"));
+   if(id===target)meta.append(footprintEl("span","space-site-current","目前探索的遺址"));
+   card.append(meta,footprintEl("div","space-site-title","📍 "+place[0]));
+   if(selected!==-1&&related.has(selected))card.append(footprintEl("div","space-person-stage",people[selected].name+"｜"+related.get(selected)));
+   card.append(footprintEl("div","space-muted","曾於此處受難的人物"));
+   const links=footprintEl("div","space-person-list");
+   Array.from(related.entries()).sort((a,b)=>a[0]-b[0]).forEach(([i,stage])=>{
+    const a=footprintEl("a","space-person-link"+(i===selected?" is-selected":""),people[i].name+" ↗");a.href="#person-"+i;a.title=stage;links.append(a);
+   });
+   card.append(links);
+   if(id==="newlife"&&related.has(2)&&related.has(3))card.append(footprintEl("div","space-crossing","歷史交會｜歐陽劍華與張常美在拘禁期間相識，出獄後成為夫妻。"));
+   if(place[1]!==place[0])card.append(footprintEl("div","space-muted","地圖查找關鍵字："+place[1]));
+   const actions=footprintEl("div","space-site-actions"), copy=footprintEl("button","space-copy","複製遺址名稱"), jump=footprintEl("button","space-map-jump","瀏覽下方地圖 ↓");
+   copy.type=jump.type="button";
+   const status=footprintEl("div","space-copy-status");status.setAttribute("role","status");
+   copy.addEventListener("click",async()=>{
+    try{if(!navigator.clipboard?.writeText)throw Error("clipboard unavailable");await navigator.clipboard.writeText(place[0]);status.textContent="已複製："+place[0];}
+    catch(e){const field=footprintEl("textarea");field.value=place[0];field.readOnly=true;field.setAttribute("aria-label","遺址名稱");status.replaceChildren(document.createTextNode("請手動複製："),field);field.focus();field.select();try{if(document.execCommand("copy"))status.textContent="已複製："+place[0];}catch(_){}}
+   });
+   jump.addEventListener("click",()=>document.querySelector(".student-map-section")?.scrollIntoView({behavior:"smooth",block:"start"}));
+   actions.append(copy,jump);card.append(actions,status);cards.append(card);
+  });
+  if(!ids.length)cards.append(footprintEl("p","space-muted","目前尚無可列入的場所資料。"));
+  more.hidden=ids.length<=3;more.setAttribute("aria-expanded",String(expanded));more.textContent=expanded?"收合場所索引 ↑":"展開其餘 "+(ids.length-3)+" 處場所 ↓";
+ }
+ render();
+}
+
 function renderRouteFromHash(){
  if(mengExhibitCleanup){mengExhibitCleanup();mengExhibitCleanup=null;}
  const hash=window.location.hash.replace(/^#/,"");
  renderFootprintBanner(hash);
  const routePage=hash.startsWith("map?")?"map":hash;
+ if(routePage==="map")mountSpaceIndex(hash);
  const personMatch=hash.match(/^person-(\d+)$/);
  if(personMatch){
    const index=Number(personMatch[1]);
