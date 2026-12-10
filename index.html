@@ -460,6 +460,29 @@ body.map-expanded-lock{overflow:hidden}
 .student-story-body{padding:14px;min-width:0}.student-story-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.student-story-tools button{border:1px solid #b69a78;color:var(--navy);background:#fbf9f4;padding:8px 12px;cursor:pointer;font:inherit;line-height:1.2}.student-story-tools button:disabled{opacity:.35;cursor:default}.student-story-position{font:13px Arial,sans-serif;color:#786958;white-space:nowrap}.student-story-hint{font-size:13px;color:#786958!important;margin:0 0 8px!important}.student-story-track{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:#b69a78 #e6ded1;scrollbar-width:thin;padding-bottom:8px;overscroll-behavior-x:contain;min-width:0}.student-story-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;border:1px solid #c9bba7;background:#fbf9f4;display:flex;flex-direction:column}.student-story-stage{background:#e6d8c3;padding:14px 16px;border-bottom:1px solid #c9bba7}.student-story-kicker{font:11px Arial,sans-serif;letter-spacing:.08em;color:#8a6950;display:block;margin-bottom:5px}.student-story-stage h4{font-size:20px;font-weight:600;color:var(--navy);margin:0;white-space:pre-line;line-height:1.5}.student-story-text{padding:16px}.student-story-text p{color:#534236;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.9;margin:4px 0 0}.student-story-figure{padding:0 16px 16px;margin:0}.student-story-figure a{display:block;background:#e9e2d7;text-decoration:none;text-align:center;padding:8px}.student-story-figure img{display:block;width:100%;max-height:560px;object-fit:contain;margin:auto}.student-story-figure figcaption{color:#786958;font-size:12px;margin-top:6px;text-align:center}.student-story-disclaimer{font-size:12px!important;line-height:1.8;border-top:1px solid var(--line);padding-top:12px;margin-top:12px!important;color:#786958!important}.student-story-dots{display:flex;justify-content:center;gap:6px;margin:8px 0}.student-story-dots button{height:30px;min-width:30px;border:1px solid var(--line);background:#fbf9f4;color:#786958;cursor:pointer;border-radius:2px}.student-story-dots button[aria-current=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media(max-width:600px){.student-story-body{padding:9px}.student-story-stage,.student-story-text{padding:12px}.student-story-figure{padding:0 12px 12px}.student-story-stage h4{font-size:18px}.student-story-text p{font-size:15px}.student-story summary{font-size:14px;padding:10px}.student-story-count{font-size:11px}.student-story-tools button{padding:8px 10px}.student-story-figure img{max-height:460px}}
 
+
+/* Person-to-site exploration (2026-12-10). */
+.footprint-index{margin-top:30px;padding:clamp(16px,3vw,26px);background:#f1ece3;border:1px solid var(--gold);border-radius:4px}
+.footprint-index h4,.footprint-banner h3{color:var(--navy);margin:0 0 10px}
+.footprint-index p,.footprint-banner p{margin:0 0 12px;line-height:1.7}
+.footprint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}
+.footprint-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:16px;background:#faf7f0;border:1px solid var(--gold);border-radius:3px;color:var(--navy);text-decoration:none!important;transition:background .18s,box-shadow .18s}
+.footprint-card:hover,.footprint-card:focus-visible{background:#fff;box-shadow:0 3px 12px #23364a15}
+.footprint-card strong{font-size:1.02rem;line-height:1.55;overflow-wrap:anywhere}
+.footprint-card small{color:#665746;line-height:1.6}
+.footprint-card .footprint-go{margin-top:auto;text-align:right;color:#735b3d;font-size:.85rem}
+.footprint-note{font-size:.84rem;color:#665746}
+.footprint-banner{margin:0 0 24px;padding:clamp(16px,3vw,26px);border:1px solid var(--gold);border-left:4px solid var(--gold);background:#f1ece3;border-radius:3px;color:var(--navy)}
+.footprint-banner[hidden]{display:none!important}
+.footprint-banner-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.footprint-banner-head .eyebrow2{margin-bottom:8px}
+.footprint-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.footprint-actions button,.footprint-actions a,.footprint-dismiss{font:inherit;color:var(--navy);background:#faf7f0;border:1px solid var(--gold);border-radius:3px;padding:9px 12px;cursor:pointer;text-decoration:none!important}
+.footprint-dismiss{padding:5px 10px;white-space:nowrap}
+.footprint-actions button:hover,.footprint-actions a:hover,.footprint-dismiss:hover{background:white}
+.footprint-status{font-size:.88rem;margin-top:10px}
+@media(max-width:600px){.footprint-grid{grid-template-columns:1fr}.footprint-actions{align-items:stretch}.footprint-actions button,.footprint-actions a{width:100%;text-align:center;box-sizing:border-box}}
+
 </style></head><body>
 <header><a class="logo" href="#home" onclick="event.preventDefault();show('home')">記憶的重量</a><nav>
 <a data-page="home" href="#home" onclick="event.preventDefault();show('home')">首頁</a><a data-page="about" href="#about" onclick="event.preventDefault();show('about')">本專題介紹</a><a data-page="people" href="#people" onclick="event.preventDefault();show('people')">政治受難者</a><a data-page="map" href="#map" onclick="event.preventDefault();show('map')">臺灣不義遺址地圖</a>
@@ -604,7 +627,7 @@ body.map-expanded-lock{overflow:hidden}
 <section class="detail-section" id="person-sources"><div class="eyebrow2">05 / HISTORICAL MATERIALS</div><h3>歷史照片及相關史料</h3><div class="person-photo-wrap" id="detailPortrait">人物照片／歷史影像</div></section>
 <section class="detail-section" id="person-student"><div class="eyebrow2">06 / STUDENT WORKS</div><h3>學生研究與創作成果</h3><p class="lead">依學生班級座號排列，集中呈現學生報告、人物故事音檔與已收錄的 AI 圖像創作。</p><div id="studentList"></div></section>
 </div></div></main></section>
-<section id="map" class="page"><main><div class="crumb"><button onclick="show('home')">首頁</button> / 臺灣不義遺址地圖</div><div class="head"><div class="eyebrow2">PLACES OF INJUSTICE</div><h2>臺灣不義遺址地圖</h2></div><section class="student-map-section" aria-labelledby="student-map-title">
+<section id="map" class="page"><main><div class="crumb"><button onclick="show('home')">首頁</button> / 臺灣不義遺址地圖</div><div class="head"><div class="eyebrow2">PLACES OF INJUSTICE</div><h2>臺灣不義遺址地圖</h2></div><aside id="footprintBanner" class="footprint-banner" aria-labelledby="footprintBannerTitle" hidden></aside><section class="student-map-section" aria-labelledby="student-map-title">
 <h3 id="student-map-title">同學所製作不義遺址地圖</h3>
 <div id="studentMapContent">
 <p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://padlet.com/t0785/115-1-s023nlhlgmkyvyzu3qlc">若地圖無法顯示，點此開啟同學製作的地圖 ↗</a></p>
@@ -633,9 +656,95 @@ const people=[
 {name:"陳孟和",summary:"白色恐怖時期政治受難者，出獄後以藝術創作保存歷史記憶。",bio:"本頁使用國家人權博物館追思出版品封面作為人物紀念圖像，並非原始肖像照片。",image:"./images/chen-meng-he.jpg",alt:"陳孟和人物照片",credit:"圖片來源：新頭殼",source:"https://newtalk.tw/news/view/2018-06-08/126702"}
 ];
 
+
+/* Only link places documented in the existing archive or explicitly sourced below.
+   Historical institutions are kept distinct; these links do not assert official map registration. */
+const footprintPlaces={
+ newlife:["綠島新生訓導處","綠島新生訓導處"],
+ securitycourt:["臺灣省保安司令部軍法處","臺灣省保安司令部軍法處"],
+ jingmei:["景美看守所","臺灣警備總司令部軍法處看守所"],
+ oasis:["國防部綠島感訓監獄（綠洲山莊）","綠洲山莊"],
+ production:["臺灣省生產教育實驗所（土城仁教所）","臺灣省生產教育實驗所"],
+ securitydetention:["保安處看守所","保安處看守所"],
+ taipeiprison:["臺北監獄","臺北監獄"],
+ tainanprison:["臺南監獄","臺南監獄"],
+ tainantraining:["臺南職訓總隊","臺南職訓總隊"],
+ taiyuan:["國防部泰源感訓監獄","泰源感訓監獄"],
+ xindian:["新店臨時看守所","新店臨時看守所"],
+ neihu:["內湖新生總隊","內湖新生總隊"],
+ taipeimp:["臺北憲兵隊","臺北憲兵隊"],
+ dongben:["保安司令部保安處（東本願寺）","東本願寺"],
+ southdetention:["保密局南所","保密局南所"],
+ northdetention:["保密局北所","保密局北所"],
+ changhuamp:["彰化憲兵隊","彰化憲兵隊"],
+ tainanmp:["臺南憲兵隊","臺南憲兵隊"]
+};
+const footprintPeople=[
+ [["newlife","1951年｜管訓"],["securitycourt","1954年再度受難後｜羈押"]],
+ [["jingmei","羈押階段"],["oasis","服刑階段"],["production","移送後服刑"]],
+ [["securitydetention","羈押階段"],["newlife","1953年｜交付感化"],["production","後續拘禁"]],
+ [["southdetention","羈押階段"],["northdetention","羈押階段"],["taipeiprison","服刑階段"],["tainanprison","服刑階段"],["tainantraining","服刑期間轉送"],["newlife","1953年｜移送服刑"],["securitycourt","再度調查後移送"],["production","後續拘禁"]],
+ [["taiyuan","1971年｜刑滿開釋相關檔案"]],
+ [["changhuamp","逮捕與偵訊階段"],["tainanmp","偵訊階段"],["xindian","羈押階段"],["neihu","移送階段"],["newlife","1951年5月｜移送服刑"]],
+ [["taipeimp","羈押階段"],["securitycourt","1955年｜軍法處監所羈押"]],
+ [["dongben","偵訊階段"],["securitycourt","羈押階段"],["newlife","1952年9月｜移送服刑"]]
+];
+const footprintMouSource="https://aa.archives.gov.tw/ELK/SimpSearch?DisplayNumber=20&PageNow=1&q=%E7%89%9F%E7%B4%B9%E6%81%92&searchType=";
+function footprintEl(tag,cls,content){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;
+}
+function mountFootprints(i){
+ const target=document.getElementById("person-persecution");if(!target)return;
+ target.querySelector(".footprint-index")?.remove();
+ const entries=footprintPeople[i];if(!entries?.length)return;
+ const area=footprintEl("div","footprint-index");area.id="person-footprints";
+ area.append(footprintEl("h4","","受難足跡與不義遺址"),footprintEl("p","","循著受難者曾經走過的地方，理解生命故事與歷史空間之間的連結。"));
+ const grid=footprintEl("div","footprint-grid");
+ entries.forEach(([id,stage])=>{
+  const place=footprintPlaces[id];if(!place)return;
+  const a=footprintEl("a","footprint-card");a.href="#map?"+new URLSearchParams({site:id,person:String(i)}).toString();
+  a.append(footprintEl("small","",stage),footprintEl("strong","","📍 "+place[0]),footprintEl("span","footprint-go","前往地圖查看 →"));grid.append(a);
+ });
+ area.append(grid);
+ const note=footprintEl("p","footprint-note",i===4?"國家檔案記載泰源感訓監獄相關開釋文件；完整服刑地點與移送時間仍待查證。":"依本站人物史料整理；未確認的場所與時間不列入。部分歷史場所可能未列於下方外部地圖。");
+ const source=footprintEl("a","",i===4?"查閱國家檔案":"查看本人物史料");
+ if(i===4){source.href=footprintMouSource;source.target="_blank";source.rel="noopener noreferrer";}
+ else{source.href="#person-sources";source.addEventListener("click",e=>{e.preventDefault();document.getElementById("person-sources")?.scrollIntoView({behavior:"smooth",block:"start"});});}
+ note.append(document.createTextNode(" "),source);area.append(note);target.append(area);
+}
+function renderFootprintBanner(hash){
+ const banner=document.getElementById("footprintBanner");if(!banner)return;
+ banner.hidden=true;banner.replaceChildren();
+ if(!hash.startsWith("map?"))return;
+ const q=new URLSearchParams(hash.slice(4));const id=q.get("site"),raw=q.get("person");
+ if(!id||!raw||!/^\d+$/.test(raw))return;
+ const i=Number(raw), person=people[i], entry=footprintPeople[i]?.find(x=>x[0]===id), place=footprintPlaces[id];
+ if(!person||!entry||!place)return;
+ const head=footprintEl("div","footprint-banner-head");const heading=footprintEl("div");
+ heading.append(footprintEl("div","eyebrow2","HISTORICAL EXPLORATION"),footprintEl("h3","","循著人物的受難足跡"));heading.lastChild.id="footprintBannerTitle";
+ const close=footprintEl("button","footprint-dismiss","關閉 ×");close.type="button";close.setAttribute("aria-label","關閉探索提示");close.addEventListener("click",()=>show("map"));head.append(heading,close);
+ const lead=footprintEl("p","","正在探索與 ");lead.append(footprintEl("strong","",person.name),document.createTextNode(" 相關的歷史場所："),footprintEl("strong","",place[0]));
+ const stage=footprintEl("p","footprint-note",entry[1]);
+ const hint=footprintEl("p","", "可利用下方地圖的搜尋或瀏覽功能查找；若未收錄，可參考人物頁史料。本站不會自動控制外部地圖定位。");
+ const actions=footprintEl("div","footprint-actions");
+ const copy=footprintEl("button","","複製遺址名稱");copy.type="button";
+ const back=footprintEl("a","","← 返回"+person.name+"的故事");back.href="#person-"+i;
+ const status=footprintEl("div","footprint-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+ copy.addEventListener("click",async()=>{
+  try{if(!navigator.clipboard?.writeText)throw Error("clipboard unavailable");await navigator.clipboard.writeText(place[0]);status.textContent="已複製："+place[0];}
+  catch(e){const input=footprintEl("textarea");input.value=place[0];input.readOnly=true;input.setAttribute("aria-label","請手動複製遺址名稱");status.replaceChildren(document.createTextNode("請手動複製下方名稱："),input);input.focus();input.select();try{if(document.execCommand("copy"))status.textContent="已複製："+place[0];}catch(_){}}
+ });
+ actions.append(copy,back);
+ banner.append(head,lead,stage);
+ if(place[1]!==place[0])banner.append(footprintEl("p","footprint-note","地圖查找關鍵字："+place[1]));
+ banner.append(hint,actions,status);banner.hidden=false;
+}
+
 function renderRouteFromHash(){
  if(mengExhibitCleanup){mengExhibitCleanup();mengExhibitCleanup=null;}
  const hash=window.location.hash.replace(/^#/,"");
+ renderFootprintBanner(hash);
+ const routePage=hash.startsWith("map?")?"map":hash;
  const personMatch=hash.match(/^person-(\d+)$/);
  if(personMatch){
    const index=Number(personMatch[1]);
@@ -648,11 +757,11 @@ function renderRouteFromHash(){
    }
    return;
  }
- if(["home","about","people","map"].includes(hash)){
+ if(["home","about","people","map"].includes(routePage)){
    if(memoryExhibitCleanup){memoryExhibitCleanup();memoryExhibitCleanup=null;}
    document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-   document.getElementById(hash).classList.add("active");
-   setActiveNav(hash);
+   document.getElementById(routePage).classList.add("active");
+   setActiveNav(routePage);
    window.scrollTo(0,0);
  }
 }
@@ -891,6 +1000,7 @@ function renderPerson(i){
  else if(p.name==="蔡焜霖") renderTsaiArchive();
  else if(p.name==="施水環") renderShiArchive();
  else if(p.name==="陳孟和") renderMengArchive();
+ mountFootprints(i);
  initMemoryExhibits();
  initMengExhibit();
 }
@@ -956,7 +1066,7 @@ document.addEventListener('keydown',event=>{
 });
 window.addEventListener('hashchange',()=>{
  if(expandedMap)closeExpandedMap();
- if(document.fullscreenElement?.classList.contains('map-viewer') && location.hash!=='#map')document.exitFullscreen().catch(()=>{});
+ if(document.fullscreenElement?.classList.contains('map-viewer') && !/^#map(?:\?|$)/.test(location.hash))document.exitFullscreen().catch(()=>{});
 });
 
 </script></body></html>
