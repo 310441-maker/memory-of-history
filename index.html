@@ -644,6 +644,86 @@ body.map-expanded-lock{overflow:hidden}
 .missing-portrait{padding:0;overflow:hidden;gap:0;background:#f1dfc8}
 .missing-portrait .missing-portrait-art{display:block;width:100%;height:100%;max-height:280px;object-fit:contain;filter:none;background:#f1dfc8}
 .missing-portrait small{display:block;padding:6px;color:#70543e;background:#f4e7d5;width:100%;text-align:center}
+
+/* Two-layer archive pocket: fixed front, a document sliding out behind it. */
+#people #peopleGrid{gap:22px 16px}
+#people #peopleGrid .archive-folder{
+ --archive-sheet-h:154px;
+ --archive-peek:48px;
+ --archive-pull:calc(var(--archive-sheet-h) - var(--archive-peek) + 3px);
+ position:relative;overflow:visible;isolation:isolate;
+ margin:calc(var(--archive-pull) - 7px) 0 0;
+ padding:16px 9px 0;
+ background:#cbb28e;border:1px solid #a58b68;border-radius:4px 5px 5px 5px;
+ box-shadow:0 3px 6px #68513814;transform:none;
+}
+#people #peopleGrid .archive-folder::before{
+ top:-19px;left:-1px;height:23px;width:44%;
+ background:#cbb28e;border:1px solid #a58b68;border-bottom:0;
+ clip-path:polygon(0 0,82% 0,100% 100%,0 100%);
+ border-radius:4px 0 0 0;z-index:-1;
+}
+#people #peopleGrid .folder-sheet{
+ display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:8px;
+ align-items:center;flex:none;height:var(--archive-sheet-h);min-height:0;
+ margin:0 0 calc(var(--archive-peek) - var(--archive-sheet-h));
+ padding:9px;background:#faf6eb;border:1px solid #b1a18a;border-radius:3px;
+ box-shadow:0 2px 5px #59472c12;position:relative;z-index:1;
+ transform:translateY(0);transition:transform .55s cubic-bezier(.21,.7,.29,1);
+}
+#people #peopleGrid .folder-portrait-block{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;height:100%}
+#people #peopleGrid .folder-photo{width:100%;height:100%;min-height:0;flex:1;overflow:hidden;background:#e4dbcb;border:1px solid #b8aa95}
+#people #peopleGrid .folder-photo img{object-fit:contain;filter:none}
+#people #peopleGrid .folder-no-photo .missing-portrait-art{object-fit:cover;object-position:center 28%}
+#people #peopleGrid .folder-photo-note{font-size:8px;line-height:1.25;padding:0;color:#705e46}
+#people .folder-object-block{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;min-width:0;color:#8a7457;font-size:11px;line-height:1.45}
+#people .folder-object-block svg{width:clamp(37px,4.7vw,65px);height:clamp(37px,4.7vw,65px);stroke-width:1.1}
+#people #peopleGrid .folder-face{
+ margin:0 -9px;min-height:150px;flex:1;z-index:2;
+ padding:14px 12px 12px;border-top:1px solid #ae9470;
+ background:#dbc19d;box-shadow:0 -1px 0 #b29a7630;
+ border-radius:0 0 4px 4px;
+ display:flex;flex-direction:column;
+}
+#people .folder-number{letter-spacing:.10em;padding-right:48px}
+#people .folder-name{margin-top:8px}
+#people .folder-stamp{
+ right:8px;top:13px;width:49px;height:49px;
+ border:1.7px solid currentColor;box-shadow:none;
+}
+#people .folder-stamp::before{content:"";position:absolute;inset:4px;border:1px dashed currentColor;border-radius:50%;pointer-events:none}
+#people .folder-stamp>span{max-width:36px;line-height:1.35}
+#people .folder-caption{flex:1;min-height:0;margin-top:9px;padding-top:8px}
+#people .folder-bottom{justify-content:flex-end;margin-top:8px}
+#people #peopleGrid .archive-folder.is-highlighted .folder-sheet,
+#people #peopleGrid .archive-folder:focus-visible .folder-sheet{transform:translateY(calc(-1 * var(--archive-pull)))}
+@media(hover:hover) and (pointer:fine){
+ #people #peopleGrid .archive-folder:hover{transform:none;box-shadow:0 5px 13px #5e4b2c22}
+ #people #peopleGrid .archive-folder:hover .folder-sheet{transform:translateY(calc(-1 * var(--archive-pull)))}
+}
+@media(max-width:940px){#people #peopleGrid .archive-folder{--archive-sheet-h:158px}}
+@media(max-width:760px),(hover:none),(pointer:coarse){
+ #people #peopleGrid .archive-folder{--archive-sheet-h:160px;--archive-peek:47px;margin-top:calc(var(--archive-pull) - 7px)}
+ #people #peopleGrid .archive-folder .folder-sheet{transition:transform .8s cubic-bezier(.2,.65,.3,1)}
+ #people #peopleGrid .archive-folder.archive-revealed .folder-sheet{transform:translateY(calc(-1 * var(--archive-pull)))}
+ #people #peopleGrid .archive-folder.archive-revealed .folder-stamp{color:#36546a;border-color:#36546a;transform:rotate(-5deg)}
+ #people #peopleGrid .archive-folder.archive-revealed .folder-stamp-initial{display:none}
+ #people #peopleGrid .archive-folder.archive-revealed .folder-stamp-final{display:block}
+}
+@media(max-width:420px){
+ #people #peopleGrid .archive-folder{--archive-sheet-h:185px;--archive-peek:55px}
+ #people .folder-object-block svg{width:66px;height:66px}
+ #people .folder-object-block{font-size:13px}
+ #people #peopleGrid .folder-face{min-height:136px;padding:15px 16px}
+ #people .folder-stamp{width:58px;height:58px;right:13px;top:14px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #people #peopleGrid .archive-folder .folder-sheet,
+ #people #peopleGrid .archive-folder.archive-revealed .folder-sheet,
+ #people #peopleGrid .archive-folder:hover .folder-sheet,
+ #people #peopleGrid .archive-folder:focus-visible .folder-sheet{transform:translateY(calc(-1 * var(--archive-pull)))!important;transition:none!important}
+}
+
 </style></head><body>
 <header><a class="logo" href="#home" onclick="event.preventDefault();show('home')">記憶的重量</a><nav>
 <a data-page="home" href="#home" onclick="event.preventDefault();show('home')">首頁</a><a data-page="about" href="#about" onclick="event.preventDefault();show('about')">本專題介紹</a><a data-page="people" href="#people" onclick="event.preventDefault();show('people')">政治受難者</a><a data-page="map" href="#map" onclick="event.preventDefault();show('map')">臺灣不義遺址地圖</a>
@@ -1381,12 +1461,14 @@ function buildArchiveOverview(){
   const sheet=footprintEl("div","folder-sheet"),photo=footprintEl("div","folder-photo");
   if(p.image){const img=document.createElement("img");img.src=p.image;img.alt=p.alt;img.loading="lazy";img.decoding="async";photo.append(img);}
   else{const missing=footprintEl("div","folder-no-photo");missing.innerHTML=missingPortraitIcon();missing.append(footprintEl("span","","無可用照片"));photo.append(missing);}
-  sheet.append(photo);
-  if(i===7)sheet.append(footprintEl("small","folder-photo-note","紀念出版品封面・非原始肖像"));
+  const portraitBlock=footprintEl("div","folder-portrait-block");portraitBlock.append(photo);
+  if(i===7)portraitBlock.append(footprintEl("small","folder-photo-note","紀念出版品封面・非原始肖像"));
+  const objectBlock=footprintEl("div","folder-object-block");objectBlock.innerHTML=archiveIcon(ico);objectBlock.append(footprintEl("span","",object));
+  sheet.append(portraitBlock,objectBlock);
   const face=footprintEl("div","folder-face");
   const number=footprintEl("div","folder-number","PERSONAL ARCHIVE "+String(i+1).padStart(2,"0"));
   const stamp=footprintEl("div","folder-stamp");stamp.setAttribute("aria-hidden","true");stamp.append(footprintEl("span","folder-stamp-initial","歷史檔案"),footprintEl("span","folder-stamp-final",status));
-  const bottom=footprintEl("div","folder-bottom"),symbol=footprintEl("span");symbol.innerHTML=archiveIcon(ico);bottom.append(symbol,footprintEl("span","","閱讀生命故事 →"));
+  const bottom=footprintEl("div","folder-bottom");bottom.append(footprintEl("span","","閱讀生命故事 →"));
   face.append(number,footprintEl("div","folder-name",p.name),footprintEl("div","folder-years",years),stamp,footprintEl("div","folder-caption",caption),bottom);
   card.append(sheet,face);card.addEventListener("click",()=>{highlight(-1);touchSelected=-1;openPerson(i);});grid.append(card);cards.push(card);
   const link=footprintEl("a","object-link");link.href="#person-"+i;link.setAttribute("aria-label",object+"，閱讀"+p.name+"的生命故事");
@@ -1409,7 +1491,7 @@ function buildArchiveOverview(){
  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
   const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("archive-revealed");observer.unobserve(entry.target);}});},{threshold:.18});
   cards.forEach(card=>observer.observe(card));
- }
+ }else{cards.forEach(card=>card.classList.add("archive-revealed"));}
 }
 buildArchiveOverview();
 
