@@ -669,7 +669,7 @@ body.map-expanded-lock{overflow:hidden}
  margin:0 0 calc(var(--archive-peek) - var(--archive-sheet-h));
  padding:9px;background:#faf6eb;border:1px solid #b1a18a;border-radius:3px;
  box-shadow:0 2px 5px #59472c12;position:relative;z-index:1;
- transform:translateY(0);transition:transform .55s cubic-bezier(.21,.7,.29,1);
+ transform:translateY(0);transition:transform 1.05s cubic-bezier(.22,.61,.36,1);
 }
 #people #peopleGrid .folder-portrait-block{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;height:100%}
 #people #peopleGrid .folder-photo{width:100%;height:100%;min-height:0;flex:1;overflow:hidden;background:#e4dbcb;border:1px solid #b8aa95}
@@ -704,7 +704,7 @@ body.map-expanded-lock{overflow:hidden}
 @media(max-width:940px){#people #peopleGrid .archive-folder{--archive-sheet-h:158px}}
 @media(max-width:760px),(hover:none),(pointer:coarse){
  #people #peopleGrid .archive-folder{--archive-sheet-h:160px;--archive-peek:47px;margin-top:calc(var(--archive-pull) - 7px)}
- #people #peopleGrid .archive-folder .folder-sheet{transition:transform .8s cubic-bezier(.2,.65,.3,1)}
+ #people #peopleGrid .archive-folder .folder-sheet{transition:transform 1.3s cubic-bezier(.22,.61,.36,1)}
  #people #peopleGrid .archive-folder.archive-revealed .folder-sheet{transform:translateY(calc(-1 * var(--archive-pull)))}
  #people #peopleGrid .archive-folder.archive-revealed .folder-stamp{color:#36546a;border-color:#36546a;transform:rotate(-5deg)}
  #people #peopleGrid .archive-folder.archive-revealed .folder-stamp-initial{display:none}
