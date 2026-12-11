@@ -546,6 +546,80 @@ body.map-expanded-lock{overflow:hidden}
 .glossary-fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 .student-story-ethics{margin:0 0 14px;padding:12px 14px;background:#f1ece3;border-left:3px solid var(--gold);color:#665746;font-size:13px;line-height:1.85}
+
+/* Political victims archive room. All rules are scoped to the overview. */
+#people{position:relative;isolation:isolate;overflow:hidden}
+#people main{position:relative;z-index:1}
+#people .archive-dust{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#people .archive-dust span{position:absolute;width:3px;height:3px;border-radius:50%;background:#856c49;opacity:.045;animation:archiveDust 21s ease-in-out infinite alternate}
+#people .archive-dust span:nth-child(2n){width:4px;height:4px;animation-duration:28s}
+@keyframes archiveDust{from{transform:translate3d(0,0,0)}to{transform:translate3d(14px,-35px,0)}}
+#people .story-intro{padding:8px 0 18px;margin:0 0 17px;background:none;border:0}
+#people .story-intro .bigline{font-size:clamp(23px,3vw,34px);letter-spacing:.06em;font-weight:500}
+#people .story-intro p:not(.bigline){font-size:14px;color:#68655f;max-width:760px;line-height:1.9}
+#people .background-guide{background:#fbf9f4;border:1px solid #b6a284;margin:0 0 32px;border-radius:3px}
+#people .background-guide>summary{position:relative;gap:16px;padding:14px 18px;background:linear-gradient(180deg,#e5d9c5,#d9c7aa);border-radius:2px;box-shadow:inset 0 1px 0 #fff8, inset 0 -2px 0 #af997630}
+#people .background-guide>summary::after{content:"拉開抽屜 ＋";color:#75513b;font:13px/1.5 inherit;font-size:13px;white-space:nowrap}
+#people .background-guide[open]>summary::after{content:"收回抽屜 −"}
+#people .drawer-label{display:flex;align-items:center;gap:12px;min-width:0}
+#people .drawer-label svg{width:25px;height:25px;flex:none;color:#80674b}
+#people .drawer-label strong{display:block;font-size:16px;color:var(--navy)}
+#people .drawer-label small{display:block;font-size:12px;color:#6b5946;font-weight:400;line-height:1.5}
+#people .drawer-handle{height:6px;width:52px;border-radius:5px;background:#a38b69;box-shadow:inset 0 1px 1px #765c3d50,0 1px 1px #fff9;flex:none;margin-left:auto}
+#people .background-guide[open] .background-guide-content{padding-top:18px;animation:archiveDrawer .35s ease-out}
+@keyframes archiveDrawer{from{opacity:.4;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+#people .objects-guide{margin:0 0 30px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+#people .objects-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px}
+#people .objects-heading h3{margin:0;color:var(--navy);font-size:18px}
+#people .objects-heading small{font-size:12px;color:#71634f}
+#people .objects-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#people .object-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:9px 3px;color:#80694a;text-decoration:none;border:1px solid transparent;border-radius:3px;text-align:center;font-size:12px;line-height:1.5;transition:background .2s,border-color .2s,color .2s}
+#people .object-link svg{width:28px;height:28px;flex:none}
+#people .object-link.is-current,#people .object-link:focus-visible{background:#eee3d1;border-color:var(--gold);color:var(--navy)}
+#people .object-tip{font-size:12px;color:#71634f;text-align:center;min-height:24px;margin:8px 0 0}
+#people .object-tip a{color:var(--navy);text-underline-offset:3px;margin-left:7px}
+#people .archive-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 15px}
+#people .archive-list-head h3{color:var(--navy);font-size:19px;margin:0}
+#people .archive-list-head span{color:#816f55;font-size:12px}
+#people #peopleGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 15px;align-items:stretch}
+#people #peopleGrid .archive-folder{position:relative;display:flex;flex-direction:column;min-width:0;padding:17px 9px 0;margin:9px 0 0;background:linear-gradient(145deg,#cbb08a,#bca17b);border:1px solid #a88e69;border-radius:2px 4px 4px 4px;color:var(--navy);font:inherit;text-align:left;cursor:pointer;box-shadow:0 3px 7px #5e4b2c10;transition:opacity .25s,box-shadow .25s,transform .25s}
+#people .archive-folder::before{content:"";position:absolute;top:-11px;left:-1px;height:15px;width:48%;background:#cbb08a;clip-path:polygon(0 0,84% 0,100% 100%,0 100%);border:1px solid #a88e69;border-bottom:0}
+#people .folder-sheet{position:relative;display:flex;flex-direction:column;min-width:0;flex:1;padding:9px 9px 15px;background:#faf6ec;border:1px solid #b9aa92;box-shadow:0 0 4px #5e4b2c16;transition:transform .3s ease}
+#people #peopleGrid .folder-photo{height:clamp(128px,16vw,181px);display:flex;align-items:center;justify-content:center;background:#e7dfd2;border:1px solid #d4c8b7;overflow:hidden}
+#people #peopleGrid .folder-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;background:#e7dfd2}
+#people .folder-no-photo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#786956;text-align:center;font-size:11px;line-height:1.6;padding:8px}
+#people .folder-no-photo svg{width:30px;height:30px}
+#people .folder-photo-note{display:block;color:#70604c;font-size:10px;line-height:1.5;padding-top:4px;text-align:center}
+#people .folder-face{position:relative;margin:-9px -9px 0;z-index:2;flex:0 0 auto;min-height:144px;padding:13px 12px 11px;background:linear-gradient(160deg,#e5d1ae,#d9bf97);border-top:1px solid #ad926d;border-radius:0 0 3px 3px}
+#people .folder-number{font:10px/1.5 Arial,sans-serif;letter-spacing:.13em;color:#6c5438;padding-right:45px}
+#people .folder-name{font-size:clamp(20px,2.3vw,25px);font-weight:600;line-height:1.35;margin:6px 0 2px;color:var(--navy);padding-right:43px}
+#people .folder-years{font:12px/1.6 Arial,sans-serif;color:#69543b;padding-right:38px}
+#people .folder-stamp{position:absolute;right:8px;top:13px;width:46px;height:46px;border:1.5px solid #995248;border-radius:50%;color:#995248;display:grid;place-items:center;transform:rotate(-11deg);font-size:10px;font-weight:700;line-height:1.2;text-align:center;transition:color .25s,border-color .25s,transform .25s;box-shadow:inset 0 0 0 3px #d9bf97,inset 0 0 0 4px currentColor;pointer-events:none}
+#people .folder-stamp-final{display:none;max-width:37px}
+#people .folder-caption{margin:10px 0 0;padding-top:8px;border-top:1px solid #b99e78;color:#5f4c35;font-size:12px;line-height:1.7;min-height:49px}
+#people .folder-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;color:#685239;margin-top:5px}
+#people .folder-bottom svg{width:17px;height:17px;flex:none}
+#people .archive-folder:focus-visible,#people .object-link:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+#people .archive-folder.is-highlighted,#people .archive-folder:focus-visible{box-shadow:0 0 0 2px #a48149,0 6px 20px #9b754128}
+#people #peopleGrid.has-highlight .archive-folder:not(.is-highlighted){opacity:.42}
+#people .archive-folder.is-highlighted .folder-sheet,#people .archive-folder:focus-visible .folder-sheet{transform:translateY(-5px)}
+#people .archive-folder.is-highlighted .folder-stamp,#people .archive-folder:focus-visible .folder-stamp{color:#36546a;border-color:#36546a;transform:rotate(-5deg)}
+#people .archive-folder.is-highlighted .folder-stamp-initial,#people .archive-folder:focus-visible .folder-stamp-initial{display:none}
+#people .archive-folder.is-highlighted .folder-stamp-final,#people .archive-folder:focus-visible .folder-stamp-final{display:block}
+@media(hover:hover) and (pointer:fine){
+ #people .archive-folder:hover{box-shadow:0 7px 18px #5e4b2c24;transform:translateY(-2px)}
+ #people .archive-folder:hover .folder-sheet{transform:translateY(-6px)}
+ #people .archive-folder:hover .folder-stamp{color:#36546a;border-color:#36546a;transform:rotate(-5deg)}
+ #people .archive-folder:hover .folder-stamp-initial{display:none}
+ #people .archive-folder:hover .folder-stamp-final{display:block}
+}
+#people .archive-folder.archive-revealed .folder-photo img{animation:archiveDevelop .65s ease-out both}
+@keyframes archiveDevelop{from{opacity:.65;filter:blur(1.5px) contrast(1.13)}to{opacity:1;filter:none}}
+@media(max-width:940px){#people #peopleGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#people #peopleGrid .folder-photo{height:175px}}
+@media(max-width:760px){#people .objects-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#people #peopleGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 13px}#people .drawer-handle{display:none}#people .background-guide>summary{padding:12px}#people .drawer-label{gap:8px}#people .drawer-label small{font-size:11px}#people .archive-dust{display:none}#people .folder-name{font-size:22px}}
+@media(max-width:420px){#people main{padding-left:17px;padding-right:17px}#people #peopleGrid{grid-template-columns:1fr;gap:24px}#people #peopleGrid .folder-photo{height:220px}#people .folder-face{min-height:125px}#people .folder-name{font-size:25px}#people .folder-caption{min-height:0}#people .drawer-label svg{display:none}#people .objects-heading small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#people .archive-dust span,#people .background-guide[open] .background-guide-content,#people .archive-folder.archive-revealed .folder-photo img{animation:none!important}#people .archive-folder,#people .folder-sheet,#people .folder-stamp,#people .object-link{transition:none!important}#people .archive-folder:hover,#people .folder-sheet{transform:none!important}}
+
 </style></head><body>
 <header><a class="logo" href="#home" onclick="event.preventDefault();show('home')">記憶的重量</a><nav>
 <a data-page="home" href="#home" onclick="event.preventDefault();show('home')">首頁</a><a data-page="about" href="#about" onclick="event.preventDefault();show('about')">本專題介紹</a><a data-page="people" href="#people" onclick="event.preventDefault();show('people')">政治受難者</a><a data-page="map" href="#map" onclick="event.preventDefault();show('map')">臺灣不義遺址地圖</a>
@@ -659,10 +733,10 @@ body.map-expanded-lock{overflow:hidden}
 <li><a href="https://da.lib.nccu.edu.tw/tdm_2020/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">政治大學數位典藏相關資料庫<span aria-hidden="true">↗</span></a></li></ul>
   </section>
 </article></main></section>
-<section id="people" class="page"><main><div class="crumb"><button onclick="show('home')">首頁</button> / 政治受難者</div><div class="head"><div class="eyebrow2">POLITICAL VICTIMS ARCHIVE</div><h2>政治受難者</h2></div>
-<div class="story-intro"><p class="bigline"><strong>八個人的故事，八段不同的人生。</strong></p><h3>走進他們的人生，理解那段歷史。</h3><p>他們有不同的成長背景、人生經歷與生命軌跡，卻都在那個時代留下了無法忽視的印記。透過每一段生命故事，重新認識那些不該被遺忘的人。點選人物卡片，閱讀人物介紹，並查看同學們為這位人物製作的報告與聲音紀錄。</p></div>
-<details class="background-guide" open>
- <summary><span>歷史背景導讀｜認識人物故事發生的時代</span></summary>
+<section id="people" class="page"><div class="archive-dust" aria-hidden="true"><span style="left:5%;top:7%;animation-delay:-0s"></span><span style="left:42%;top:30%;animation-delay:-2s"></span><span style="left:79%;top:53%;animation-delay:-4s"></span><span style="left:19%;top:76%;animation-delay:-6s"></span><span style="left:56%;top:3%;animation-delay:-8s"></span><span style="left:93%;top:26%;animation-delay:-10s"></span><span style="left:33%;top:49%;animation-delay:-12s"></span><span style="left:70%;top:72%;animation-delay:-14s"></span><span style="left:10%;top:95%;animation-delay:-16s"></span><span style="left:47%;top:22%;animation-delay:-18s"></span><span style="left:84%;top:45%;animation-delay:-20s"></span><span style="left:24%;top:68%;animation-delay:-22s"></span><span style="left:61%;top:91%;animation-delay:-24s"></span><span style="left:1%;top:18%;animation-delay:-26s"></span></div><main><div class="crumb"><button onclick="show('home')">首頁</button> / 政治受難者</div><div class="head"><div class="eyebrow2">POLITICAL VICTIMS ARCHIVE</div><h2>政治受難者</h2></div>
+<div class="story-intro"><p class="bigline">八個名字，八段生命。</p><p>每一份被重新翻開的檔案，都是一段不應被遺忘的人生。</p></div>
+<details class="background-guide">
+ <summary><span class="drawer-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M9 7h6M9 14h6"/></svg><span><strong>歷史背景檔案</strong><small>1949 至今｜威權統治與轉型正義時間軸</small></span></span><span class="drawer-handle" aria-hidden="true"></span></summary>
  <div class="background-guide-content">
   <h3 class="timeline-heading">臺灣威權統治與轉型正義時間軸</h3>
   <div class="timeline">
@@ -677,7 +751,7 @@ body.map-expanded-lock{overflow:hidden}
   </details>
  </div>
 </details>
-<div class="grid" id="peopleGrid"></div></main></section>
+<section class="objects-guide" aria-labelledby="objectsTitle"><div class="objects-heading"><h3 id="objectsTitle">從物件探索生命故事</h3><small>生命記憶的象徵物件・非館藏清單</small></div><div class="objects-list" id="memoryObjectList"></div><p class="object-tip" id="memoryObjectTip" aria-live="polite"></p></section><div class="archive-list-head"><h3>政治受難者檔案</h3><span>ARCHIVE 01 — 08</span></div><div class="grid" id="peopleGrid"></div></main></section>
 <section id="detail" class="page"><main><div class="crumb"><button onclick="show('people')">政治受難者</button> / 人物介紹</div><div class="detailtop"><div class="tag">PERSONAL ARCHIVE</div><h2 id="detailName">人物姓名</h2><p id="detailSummary">人物簡介待補</p></div><div class="detailgrid">
 <div class="detailnav"><a href="#person-basic">人物基本資料</a><a href="#person-background">生平與成長背景</a><a href="#person-persecution">遭遇政治迫害的經過</a><a href="#person-story">生命故事與重要經歷</a><a href="#person-sources">歷史照片及相關史料</a><a href="#person-student">學生研究與創作成果</a><div id="otherVictimsNav"></div></div>
 <div class="detailcontent">
@@ -1256,7 +1330,63 @@ people.find(p=>p.name==="陳孟和").students=[{"id": "30650", "ready": true, "a
 people.find(p=>p.name==="歐陽劍華").students=[{"id": "30415", "ready": true, "report": "assets/30415.pdf", "audio": "assets/30415.mp3"}, {"id": "30517", "ready": true, "audio": "assets/30517.mp3", "report": "assets/30517.pdf"}, {"id": "30624", "ready": true, "report": "assets/30624.pdf", "audio": "assets/30624.mp3"}];
 people.find(p=>p.name==="蔡焜霖").students=[{"id": "30512", "ready": true, "report": "assets/30512.pdf"}, {"id": "30607", "ready": true, "report": "assets/30607.pdf", "audio": "assets/30607.mp3"}, {"id": "30609", "ready": true, "report": "assets/30609.pdf"}, {"id": "30614", "ready": true, "report": "assets/30614.pdf", "audio": "assets/30614.mp3"}];
 people.find(p=>p.name==="丁窈窕").students=[{"id": "30421", "ready": true, "report": "assets/30421.pdf", "audio": "assets/30421.mp3"}, {"id": "30424", "ready": true, "report": "assets/30424.pdf", "audio": "assets/30424.mp3"}, {"id": "30507", "ready": true, "report": "assets/30507.pdf"}, {"id": "30522", "ready": true, "report": "assets/30522.pdf", "audio": "assets/30522.mp3"}, {"id": "30529", "ready": true, "report": "assets/30529.pdf", "audio": "assets/30529.mp3"}, {"id": "30605", "ready": true, "report": "assets/30605.pdf", "audio": "assets/30605.mp3"}, {"id": "30704", "ready": true, "report": "assets/30704.pdf", "audio": "assets/30704.mp3"}, {"id": "30708", "ready": true, "report": "assets/30708.pdf", "audio": "assets/30708.mp3"}, {"id": "30710", "ready": true, "report": "assets/30710.pdf", "audio": "assets/30710.mp3"}, {"id": "30711", "ready": true, "report": "assets/30711.pdf", "audio": "assets/30711.mp3"}];
-document.getElementById("peopleGrid").innerHTML=people.map((p,i)=>`<button class="card" onclick="openPerson(${i})"><div class="photo">${p.image?`<img src="${p.image}" alt="${p.alt}" loading="lazy">`:`<div class="archive-placeholder"><strong>牟紹恆</strong><br>政治受難者人物檔案</div>`}</div><div class="cardbody"><div class="tag">PERSON ${String(i+1).padStart(2,"0")}</div><h3>${p.name}</h3><p>${p.summary}</p></div></button>`).join("");
+
+/* Archive overview uses the original people[i].image and existing person routes. */
+const archiveDesign=[["1927－1956","金龜樹葉","留在金龜樹下的思念","leaf","撤銷判決"],["1949－現在","畢業證書","被中斷的求學人生","diploma","撤銷判決"],["1928－2011","畫筆","以畫筆留下歷史見證","brush","認定司法不法"],["1931－現在","針線","用針線重新縫起生活","needle","撤銷判決"],["1932－1990","法律文件","人身自由與司法制度","document","撤銷判決"],["1930－2023","漫畫書","從出版走向記憶傳承","book","撤銷判決"],["1926－1956","六十八封家書","寫不盡的親情與思念","letter","撤銷判決"],["1930－2017","小提琴","在琴聲裡等待重逢","violin","撤銷判決"]];
+const archiveIcons={"leaf":"<path d=\"M20 3C11 3 4 7 5 14c1 6 8 7 12 1 2-3 3-8 3-12ZM3 21c4-6 8-10 14-14M8 14l5 1m-2-4 1-4\"/>","diploma":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"14\" rx=\"1\"/><path d=\"M7 7h10M7 10h7M7 13h4m5 4-1 5 3-2 3 2-1-5\"/><circle cx=\"18\" cy=\"14\" r=\"3\"/>","brush":"<path d=\"m9 15 11-11c1-1 2 0 1 1L12 17m-4-2c-3 0-4 3-4 5l-1 1c4 1 8-1 8-4 0-1-1-2-3-2Z\"/>","needle":"<path d=\"M4 21 18 4c2-3 5 0 2 2L4 21Zm13-15 2-2M17 7c-3 1-6 3-4 5 2 3 8 0 8 4 0 3-3 4-6 3\"/><path d=\"M3 5c1-2 3-2 4 0s-1 5-4 4\"/>","document":"<path d=\"M5 3h9l5 5v13H5V3Zm9 0v5h5M8 12h8M8 16h8\"/><path d=\"M8 8h2\"/>","book":"<path d=\"M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-2-1-6-1-10 2Zm0 0v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1\"/>","letter":"<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"1.5\"/><path d=\"m3 6 9 7 9-7M3 18l6-7m12 7-6-7\"/>","violin":"<path d=\"M14 9c-2-2-4-1-4 1 0 2-2 3-3 2-2-1-5 2-4 5 1 3 4 4 7 3 3-1 4-4 3-6-1-1 0-3 2-3 2 0 3-2 1-4m-1 2 5-6 1 1-5 6M6 17l10-10M3 22 22 3\"/>","folder":"<path d=\"M3 5h7l2 3h9v12H3V5Z\"/><path d=\"M3 10h18\"/>"};
+function archiveIcon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(archiveIcons[name]||archiveIcons.folder)+'</svg>';}
+function buildArchiveOverview(){
+ const grid=document.getElementById("peopleGrid"),list=document.getElementById("memoryObjectList"),tip=document.getElementById("memoryObjectTip");
+ if(!grid||!list||!tip)return;
+ const cards=[],objects=[];
+ let selected=-1,touchSelected=-1,lastPointer="";
+ const defaultTip=matchMedia("(hover:hover) and (pointer:fine)").matches?"將滑鼠移到物件上，尋找對應人物；點擊可閱讀生命故事。":"點選物件查看對應人物，再點一次或點選閱讀連結。";
+ function highlight(i){
+  selected=i;grid.classList.toggle("has-highlight",i>=0);
+  cards.forEach((card,j)=>card.classList.toggle("is-highlighted",j===i));
+  objects.forEach((link,j)=>link.classList.toggle("is-current",j===i));
+  tip.replaceChildren();
+  if(i<0){tip.textContent=defaultTip;return;}
+  tip.append(document.createTextNode(archiveDesign[i][1]+"｜"+people[i].name));
+  const a=footprintEl("a","","閱讀生命故事 →");a.href="#person-"+i;tip.append(a);
+ }
+ people.forEach((p,i)=>{
+  const [years,object,caption,ico,status]=archiveDesign[i];
+  const card=footprintEl("button","archive-folder");card.type="button";card.dataset.person=String(i);card.setAttribute("aria-label","閱讀"+p.name+"的生命故事，"+years);
+  const sheet=footprintEl("div","folder-sheet"),photo=footprintEl("div","folder-photo");
+  if(p.image){const img=document.createElement("img");img.src=p.image;img.alt=p.alt;img.loading="lazy";img.decoding="async";photo.append(img);}
+  else{const missing=footprintEl("div","folder-no-photo");missing.innerHTML=archiveIcon("document");missing.append(footprintEl("span","","目前無可確認照片"));photo.append(missing);}
+  sheet.append(photo);
+  if(i===7)sheet.append(footprintEl("small","folder-photo-note","紀念出版品封面・非原始肖像"));
+  const face=footprintEl("div","folder-face");
+  const number=footprintEl("div","folder-number","PERSONAL ARCHIVE "+String(i+1).padStart(2,"0"));
+  const stamp=footprintEl("div","folder-stamp");stamp.setAttribute("aria-hidden","true");stamp.append(footprintEl("span","folder-stamp-initial","歷史檔案"),footprintEl("span","folder-stamp-final",status));
+  const bottom=footprintEl("div","folder-bottom"),symbol=footprintEl("span");symbol.innerHTML=archiveIcon(ico);bottom.append(symbol,footprintEl("span","","閱讀生命故事 →"));
+  face.append(number,footprintEl("div","folder-name",p.name),footprintEl("div","folder-years",years),stamp,footprintEl("div","folder-caption",caption),bottom);
+  card.append(sheet,face);card.addEventListener("click",()=>{highlight(-1);touchSelected=-1;openPerson(i);});grid.append(card);cards.push(card);
+  const link=footprintEl("a","object-link");link.href="#person-"+i;link.setAttribute("aria-label",object+"，閱讀"+p.name+"的生命故事");
+  const icon=footprintEl("span");icon.innerHTML=archiveIcon(ico);link.append(icon,footprintEl("span","",object));
+  link.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")highlight(i);});
+  link.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&touchSelected<0)highlight(-1);});
+  link.addEventListener("pointerdown",e=>{lastPointer=e.pointerType;});
+  link.addEventListener("focus",()=>{if(lastPointer!=="touch")highlight(i);});
+  link.addEventListener("blur",()=>{if(touchSelected<0)highlight(-1);});
+  link.addEventListener("click",e=>{
+   const coarse=lastPointer==="touch"||lastPointer==="pen";
+   if(coarse&&touchSelected!==i){e.preventDefault();touchSelected=i;highlight(i);return;}
+   touchSelected=-1;highlight(-1);
+  });
+  list.append(link);objects.push(link);
+ });
+ document.addEventListener("pointerdown",e=>{if(touchSelected>=0&&!e.target.closest("#memoryObjectList,#memoryObjectTip")){touchSelected=-1;highlight(-1);}});
+ window.addEventListener("hashchange",()=>{touchSelected=-1;highlight(-1);});
+ highlight(-1);
+ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("archive-revealed");observer.unobserve(entry.target);}});},{threshold:.18});
+  cards.forEach(card=>observer.observe(card));
+ }
+}
+buildArchiveOverview();
 
 document.querySelectorAll("#home [data-memory-person]").forEach(img=>{
  const person=people.find(p=>p.name===img.dataset.memoryPerson);
