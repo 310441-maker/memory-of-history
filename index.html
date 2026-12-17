@@ -293,6 +293,13 @@ body.map-expanded-lock{overflow:hidden}
 @media(max-width:760px){#map .map-viewer .mapframe{height:480px}#map .map-viewer:fullscreen .mapframe,#map .map-viewer.map-expanded .mapframe{height:0}#map .map-fullscreen-toggle{min-height:44px}}
 
 
+/* Student Padlet: presentation-only pointer guards; Padlet permissions are unchanged. */
+#map .student-padlet-shell{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;overflow:hidden}
+#map .map-viewer:fullscreen .student-padlet-shell,#map .map-viewer.map-expanded .student-padlet-shell{flex:1 1 0}
+#map .padlet-click-guard{position:absolute;z-index:2;display:block;pointer-events:auto;cursor:not-allowed;user-select:none;-webkit-user-select:none;background:rgba(13,25,38,.22)}
+#map .padlet-share-guard{top:8px;right:98px;width:96px;height:40px;border-radius:14px}
+#map .padlet-post-guard{bottom:15px;right:15px;width:114px;height:66px;border-radius:24px}
+
 /* Ding Yao-tiao — personal archive only */
 #detail.ding-active .detailtop h2{font-size:40px;letter-spacing:.12em;color:#f7f2e9;margin:8px 0 0}
 #detail.ding-active .detailtop .tag{color:#cdb89b}
@@ -871,7 +878,11 @@ body.map-expanded-lock{overflow:hidden}
 <div id="studentMapContent">
 <div class="map-viewer" role="region" aria-label="同學所製作不義遺址地圖">
 <div class="map-viewer-tools"><button type="button" class="map-fullscreen-toggle" aria-pressed="false" onclick="toggleMapFullscreen(this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M3 16v5h5"/></svg><span>全螢幕</span></button></div>
+<div class="student-padlet-shell">
 <iframe class="mapframe student-padlet-frame" title="同學所製作不義遺址地圖" src="https://padlet.com/embed/s023nlhlgmkyvyzu3qlc" loading="lazy" allowfullscreen></iframe>
+<div class="padlet-click-guard padlet-share-guard" aria-hidden="true" title="展示模式：分享按鈕已停用"></div>
+<div class="padlet-click-guard padlet-post-guard" aria-hidden="true" title="展示模式：張貼按鈕已停用"></div>
+</div>
 </div>
 </div>
 </section>
